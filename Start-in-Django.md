@@ -380,7 +380,7 @@ admin.site.register(Task, TaskAdmin)
 
 ## Один ко Многим
 
-Отношение один ко многим реализуется путем добавления поля типа ForeignKey()
+Отношение один ко многим реализуется путем добавления аттрибута типа [ForeignKey()](https://docs.djangoproject.com/en/3.1/ref/models/fields/#django.db.models.ForeignKey)
 
 Добавим отношение между Task и User. Таким образом задача будет ассоциирована с пользователем:
 
@@ -403,3 +403,9 @@ class Task(models.Model):
 ```
 
 После изменений модели обязательно необходимо применить миграцию
+
+## Многие ко Многим
+
+Для добавления отношения многие ко многим используем аттрибут типа [ManyToManyField()](https://docs.djangoproject.com/en/3.1/ref/models/fields/#django.db.models.ForeignKey)
+
+
