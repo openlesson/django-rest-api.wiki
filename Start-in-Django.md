@@ -183,3 +183,26 @@ $ python manage.py runsever
 
 ## Представления (View)
 
+В самом простом случае [представление - это функция](https://djbook.ru/rel3.0/topics/http/views.html), которая принимает в качестве параметра Web Request и возвращает Web Response.
+
+Добавть функцию в файл `webapp/views.py`:
+
+```python
+from django.http import HttpResponse
+
+def hello(request):
+    html = "<html><body>Hello Python World!</body></html>"
+    return HttpResponse(html)
+```
+
+Но прежде, чем этот метод отработает, его необходимо зарегестрировать (привязать к определенному url) urls.py:
+
+```python
+from webapp import views # добавить эту строчку
+
+urlpatterns = [
+    path("/", views.hello), # добавить эту строчку
+    path('admin/', admin.site.urls),
+]
+```
+
