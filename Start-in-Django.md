@@ -1,1 +1,3 @@
-# Quick start in Django
+## Понимание архитектуры MVC (MTV)
+
+![MCV Architecture](https://devopedia.org/images/article/51/9163.1509529493.png)
