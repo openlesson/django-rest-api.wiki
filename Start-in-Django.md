@@ -359,16 +359,47 @@ $ python manage.py migrate webapp 0001
 
 ## Добавляем модель в админ панель
 
-Для возможности работы с созданной моделью в админ панели, зарегестрируем ее в модуле `admin.py`:
+Для возможности работы с созданной моделью в админ панели, [зарегестрируем](https://docs.djangoproject.com/en/3.1/ref/contrib/admin/) ее в модуле `admin.py`:
 
 ```python
 from django.contrib import admin
 from .models import Task
 
-admin.site.register(Task)
+
+class TaskAdmin(admin.ModelAdmin):
+    list_display = ('title', 'created', 'priority')
+    list_filter = ('priority', )
+    date_hierarchy = 'created'
+    pass
+
+
+admin.site.register(Task, TaskAdmin)
 ```
 
 Теперь при открытии админ панели по адресу [http://127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/) кроме групп и пользователей появляется новая сущьность `Tasks`.
 
+## Один ко Многим
+
+Отношение один ко многим реализуется путем добавления поля типа ForeignKey()
+
+Добавим отношение между Task и User. Таким образом задача будет ассоциирована с пользователем:
+
+```python
+from django.contrib.auth.models import User
+from django.db import models
 
 
+class Task(models.Model):
+    title = models.CharField(max_length=100, null=False)
+    description = models.TextField()
+    choices = (('H', 'HIGH'), ('M', 'MEDIUM'), ('L', 'LOW'))
+    priority = models.CharField(max_length=1, choices=choices)
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, default=None, null=True) # новый код
+
+    def __str__(self):
+        return f'{self.title}'
+```
+
+После изменений модели обязательно необходимо применить миграцию
