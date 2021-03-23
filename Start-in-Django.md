@@ -408,4 +408,33 @@ class Task(models.Model):
 
 Для добавления отношения многие ко многим используем аттрибут типа [ManyToManyField()](https://docs.djangoproject.com/en/3.1/ref/models/fields/#django.db.models.ForeignKey)
 
+Реализуем следующую логику: для каждой задачи могут быть заданы несколько тегов, в то же время несколько тегов могут относиться к одной задаче.
+
+Вносим изменения в модуль `models.py` и не забываем про миграции и про модуль `admin.py`
+
+```python
+from django.contrib.auth.models import User
+from django.db import models
+
+
+class Task(models.Model):
+    title = models.CharField(max_length=100, null=False)
+    description = models.TextField()
+    choices = (('H', 'HIGH'), ('M', 'MEDIUM'), ('L', 'LOW'))
+    priority = models.CharField(max_length=1, choices=choices)
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, default=None, null=True)
+    tasks = models.ManyToManyField('Tag') # отношение многие ко многим
+
+    def __str__(self):
+        return f'{self.title}'
+
+
+class Tag(models.Model):
+    name = models.CharField(max_length=100, unique=True, null=False, blank=False)
+
+    def __str__(self):
+        return f'{self.name}'
+```
 
