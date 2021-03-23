@@ -20,6 +20,12 @@ $ git init
 $ python -m venv venv
 ```
 
+Добавляем папку venv в список исключений для git:
+
+```bash
+$ echo venv > .gitignore
+```
+
 Активируем виртуальное окружение и установим пакет [django](https://www.djangoproject.com)
 
 ```bash
