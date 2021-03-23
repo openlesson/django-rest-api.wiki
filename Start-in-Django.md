@@ -18,16 +18,27 @@ $ cd project
 $ git init 
 ```
 
+Создадим ветку dev и перейдем на нее
+
+```bash
+$ git checkout -b dev
+```
+
 Теперь создадим [виртуальное окружение](https://python-scripts.com/virtualenv)
 
 ```bash
 $ python -m venv venv
 ```
 
-Добавляем папку venv в список исключений для git:
+Добавляем папку venv, временные файлы и другие папки в список исключений для git:
 
 ```bash
 $ echo venv > .gitignore
+$ echo .idea >> .gitignore
+$ echo *.pyc >> .gitignore
+$ echo __pycache__ >> .gitignore
+$ echo .vscode >> .gitignore
+$ echo .history >> .gitignore
 ```
 
 Активируем виртуальное окружение и установим пакет [django](https://www.djangoproject.com)
@@ -36,6 +47,21 @@ $ echo venv > .gitignore
 $ venv\Scripts\activate
 $ pip install django
 ```
+
+Хорошей практикой является наличие файла requirements.txt, в котором представлены все внешние зависимости проекта.
+
+Для создания данного файла воспольуемся pip:
+
+```bash
+$ pip freeze > requirements.txt
+```
+
+Зафиксируем все изменения в git (в дальнейшем этот шаг не будет упоминаться)
+
+```bash
+$ git add .
+$ git commit -m "Init project" 
+``` 
 
 ### Создание проекта 
 
@@ -81,6 +107,20 @@ $ python manage.py startapp webapp
 |todolist/wsgi.py|Необходим для деплоя проекта на веб сервер|
 |todolist/\_\_init__.py|Пустой файл указывающий на то, что эта папка является пакетом|
 
+В файл `settings.py` нужно добавить наше приложение:
+
+```python
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'webapp' # добавить эту строчку
+]
+```
+
 В созданном приложении `webapp` есть следующие файлы:
 
 |Файл|Описание|
@@ -92,3 +132,4 @@ $ python manage.py startapp webapp
 |webapp/apps.py|Само приложение|
 |webapp/admin.py|Админка|
 |webapp/\_\_init__.py|Пустой файл указывающий на то, что эта папка является пакетом|
+
