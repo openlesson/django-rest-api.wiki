@@ -71,7 +71,7 @@ $ git commit -m "Init project"
 $ django-admin startproject todolist .
 ```
 
-Другие команды django-admin:
+Другие [команды](https://docs.djangoproject.com/en/3.1/ref/django-admin/) django-admin:
 
 |Команда|Описание|
 |---------------|-------------------------|
@@ -133,3 +133,36 @@ INSTALLED_APPS = [
 |webapp/admin.py|Админка|
 |webapp/\_\_init__.py|Пустой файл указывающий на то, что эта папка является пакетом|
 
+## Создание суперпользователя
+
+Перед запуском тестового сервера выполним миграцию и создадим суперепользователя:
+
+```bash
+$ python manage.py migrate
+```
+
+В результате выполения этой команды появится база данных в виде файла `db.sqlite3` формата `sqlite`
+
+Создаем суперпользователя:
+
+```bash
+$ python manage.py createsuperuser
+```
+
+После выполнения этой команды необходимо будет ответить на ряд вопросов:
+
+```bash
+Username (leave blank to use 'max'): admin
+Email address: admin@mail.com
+Password:
+Password (again):
+Superuser created successfully.
+```
+
+## Запуск тестового сервера
+
+Теперь можно запустить тестовый сервер для проверки работоспособности приложения:
+
+```bash
+$ python manage.py runsever
+```
