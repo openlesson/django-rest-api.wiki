@@ -6,25 +6,46 @@
 
 ### Создание виртуального окружения, установка django
 
-Создадим папку с проектом, создадим [виртуальное окружение](https://python-scripts.com/virtualenv)
+Начнем с создания папки проекта и инициализации git репозитория.
 
 ```bash
 $ mkdir project
 $ cd project
+$ git init 
+```
+
+Теперь создадим [виртуальное окружение](https://python-scripts.com/virtualenv)
+
+```bash
 $ python -m venv venv
 ```
 
 Активируем виртуальное окружение и установим пакет [django](https://www.djangoproject.com)
 
 ```bash
-$ venv\Script\Acivate.ps
+$ venv\Scripts\activate
 $ pip install django
 ```
 
 ### Создание проекта 
 
-После установки django 
+После установки django в окружении появляется команда django-admin, которая используется для
 
 ```bash
-$ django-admin createproject site
+$ django-admin startproject todolist .
 ```
+
+Другие команды django-admin:
+
+|Команда|Описание|
+|---------------|-------------------------|
+|startproject   |Создать проект           |
+|startapp       |Создать приложение       |
+|runserver      |Запустить тестовый сервер|
+|createsuperuser|Создать суперпользователя|
+|makemigrations |Подготовить миграцию     |
+|showmigrations |Показать подгтоволенные миграции      |
+|sqlmigrate     |Отобразить sql запросы выполняемые для миграции|
+|migrate        |Выполнить миграцию       |
+|shell          |Запустить интерпетатор python|
+
