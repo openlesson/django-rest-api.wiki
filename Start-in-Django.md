@@ -261,4 +261,114 @@ urlpatterns = [
 
 ## Модели
 
+Django поставляется со встроенной [ORM](https://ru.wikipedia.org/wiki/ORM) так, как это избавляет программиста от написания вручную SQL запросов.
+
+Вместо SQL будем создавать классы моделей (на основе которых будут созданы соответсвующие таблицы)
+
+Модели описываем в модуле `models.py` нашего приложения.
+
+Опишим первую модель, которую назовем `Task`:
+
+```python
+from django.db import models
+
+
+class Task(models.Model):
+    title = models.CharField(max_length=100, null=False)
+    description = models.TextField()
+    choices = (('H', 'HIGH'), ('M', 'MEDIUM'), ('L', 'LOW'))
+    priority = models.CharField(max_length=1, choices=choices)
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+```
+
+После добавления модели мы должны внести изменения в базу данных. 
+
+Вначале создадим миграцию:
+
+```bash
+$ python manager.py makemigrations
+```
+
+Вывод будет таким:
+
+```bash
+Migrations for 'webapp':
+  webapp\migrations\0001_initial.py
+    - Create model Task
+```
+
+Таким образом в папке `webapp\migations` появился файл миграции `0001_initial.py` со следующим содержимым:
+
+```python
+from django.db import migrations, models
+
+
+class Migration(migrations.Migration):
+
+    initial = True
+
+    dependencies = [
+    ]
+
+    operations = [
+        migrations.CreateModel(
+            name='Task',
+            fields=[
+                ('id', models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                ('title', models.CharField(max_length=100)),
+                ('description', models.TextField()),
+                ('priority', models.CharField(choices=[('H', 'HIGH'), ('M', 'MEDIUM'), ('L', 'LOW')], max_length=1)),
+                ('created', models.DateTimeField(auto_now_add=True)),
+                ('updated', models.DateTimeField(auto_now=True)),
+            ],
+        ),
+    ]
+```
+
+Прежде, чем применять миграцию посмотрим, какой SQL запрос будет выполнен в базе данных:
+
+```bash
+$ python .\manage.py sqlmigrate webapp 0001
+```
+
+Вывод (отформатированный):
+
+```bash
+BEGIN;
+--
+-- Create model Task
+--
+CREATE TABLE "webapp_task" 
+(
+   "id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, 
+   "title" varchar(100) NOT NULL, 
+   "description" text NOT NULL, 
+   "priority" varchar(1) NOT NULL, 
+   "created" datetime NOT NULL, 
+   "updated" datetime NOT NULL
+);
+COMMIT;
+```
+
+Теперь можем смело применять миграцию:
+
+```bash
+$ python manage.py migrate webapp 0001
+```
+
+## Добавляем модель в админ панель
+
+Для возможности работы с созданной моделью в админ панели, зарегестрируем ее в модуле `admin.py`:
+
+```python
+from django.contrib import admin
+from .models import Task
+
+admin.site.register(Task)
+```
+
+Теперь при открытии админ панели по адресу [http://127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/) кроме групп и пользователей появляется новая сущьность `Tasks`.
+
+
 
