@@ -55,3 +55,12 @@ $ django-admin startproject todolist .
 |migrate        |Выполнить миграцию       |
 |shell          |Запустить интерпетатор python|
 
+## Создание приложения
+
+В рамках проекта может быть несколько приложений
+
+Создадим первое при помощи manage.py:
+
+```bash
+$ python manage.py startapp webapp
+```
