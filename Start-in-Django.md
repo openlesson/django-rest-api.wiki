@@ -195,14 +195,70 @@ def hello(request):
     return HttpResponse(html)
 ```
 
+## Маршруты
+
 Но прежде, чем этот метод отработает, его необходимо зарегестрировать (привязать к определенному url) urls.py:
 
 ```python
 from webapp import views # добавить эту строчку
 
 urlpatterns = [
-    path("/", views.hello), # добавить эту строчку
+    path("hello/", views.hello), # добавить эту строчку
     path('admin/', admin.site.urls),
 ]
 ```
+
+Теперь можно зайти на страницу по адресу [http://127.0.0.1:8000/hello/](http://127.0.0.1:8000/hello/) и убедиться, что на ней крсуется надпись `Hello Python World!`
+
+## Шаблоны
+
+В действительности писать HTML в python не удобно, поэтому вместо этого мы вынесем весь HTML во внешний файл, который называется шаблоном.
+
+Создадим папку templates в корне нашего проекта:
+
+```bash
+$ mkdir templates
+```
+
+Теперь необходимо, что бы эта папка стала известа для django, для чего зарегестрируем в файле `settings.py`
+
+```python
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [os.path.join(BASE_DIR, 'templates')], # необходимо изменить эту строчку
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.debug',
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+            ],
+        },
+    },
+]
+```
+
+В папку templates добавим файл index.html, после чего создадим еще одно представление:
+
+```python
+def home(request):
+    return render(request, 'index.html')
+```
+
+а также добавим путь к нему в файле `urls.py`:
+
+```python
+urlpatterns = [
+    path("", views.home), # новая строка
+    path("hello/", views.hello),
+    path('admin/', admin.site.urls),
+]
+```
+
+Теперь на главной странице [http://127.0.0.1:8000/](http://127.0.0.1:8000/) будет отображаться содержимое шаблона `index.html`
+
+## Модели
+
 
